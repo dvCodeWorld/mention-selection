@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cmd+L for Claude Desktop: mention selected code as @file#L45-60</title>
+<meta name="description" content="A free Claude Code mod that turns code you select in the Claude desktop app into an @file#L45-60 mention, like Cursor's Cmd+L. Install it with one command.">
+<meta name="keywords" content="Claude Code, Claude desktop, Cmd+L, Cursor Cmd+L, mention file lines, @file, Claude Code plugin, Claude Code mod, add selection to chat">
+<link rel="canonical" href="https://dvcodeworld.github.io/mention-selection/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cmd+L for Claude Desktop: mention selected code as @file#L45-60">
+<meta property="og:description" content="Select code in Claude's file pane, right-click, and get @path/to/file.ts#L45-60 in your prompt. A free, open-source Claude Code mod.">
+<meta property="og:url" content="https://dvcodeworld.github.io/mention-selection/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Cmd+L for Claude Desktop: mention selected code as @file#L45-60",
+  "description": "A free Claude Code mod that turns code you select in the Claude desktop app into an @file#L45-60 mention.",
+  "datePublished": "2026-12-02",
+  "author": { "@type": "Person", "name": "dvCodeWorld", "url": "https://github.com/dvCodeWorld" },
+  "url": "https://dvcodeworld.github.io/mention-selection/"
+}
+</script>
+<style>
+  :root { --bg:#fbfaf8; --fg:#1d1d1b; --muted:#5f5d58; --line:#e4e1da; --code:#f1efea; --accent:#b4542e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#191918; --fg:#ecebe8; --muted:#a3a19b; --line:#33322f; --code:#252523; --accent:#e0875f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 16px 80px; }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.35rem; margin: 2.2em 0 0.5em; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 2em; }
+  a { color: var(--accent); }
+  code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code); padding: 0.1em 0.35em; border-radius: 4px; }
+  pre { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  .chip { display:inline-block; background:#2b3a55; color:#c8d3e6; border-radius:6px; padding:2px 8px; font:0.9em ui-monospace, Menlo, monospace; }
+  .chip b { color:#9ecbff; }
+  ol li, ul li { margin: 0.3em 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 8px 6px; vertical-align: top; }
+  footer { margin-top: 3em; padding-top: 1.2em; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+<article>
+<h1>Cmd+L for Claude Desktop: mention selected code as <code>@file#L45-60</code></h1>
+<p class="meta">December 2, 2026 · by <a href="https://github.com/dvCodeWorld">dvCodeWorld</a> · <a href="https://github.com/dvCodeWorld/mention-selection">Source on GitHub</a></p>
+
+<p>If you have used Cursor or VS Code, you know <strong>Cmd+L</strong>: select some code, press the key, and the chat gets a reference to exactly those lines. I wanted the same thing in the <strong>Claude desktop app</strong>, so I built a small, free Claude Code mod for it: <strong>mention-selection</strong>.</p>
+
+<p>Select lines in Claude's file pane, right-click, choose <em>Mention lines in prompt</em>, and your prompt box gets:</p>
+
+<p><span class="chip"><b>@src/billing/invoice.ts</b> #L45-60</span></p>
+
+<p>When you send, Claude reads exactly those lines from the file, not a pasted copy.</p>
+
+<h2>Install</h2>
+<p>In any Claude Code session, type:</p>
+<pre><code>/plugin install mention-selection --marketplace dvCodeWorld/mention-selection</code></pre>
+<p>Answer <code>y</code> to add the marketplace, then pick a scope. That's it.</p>
+
+<h2>How to use it</h2>
+<ol>
+  <li>Open a file in the Claude desktop app's file pane and select some lines.</li>
+  <li>Right-click and choose <strong>Mention lines in prompt</strong>.</li>
+  <li>The mention lands at your cursor, styled like a chip. Keep typing your question and send.</li>
+</ol>
+<p>You can also type a mention by hand. Both <code>@file.ts#L45-60</code> and the shorter <code>@file.ts#45-60</code> work.</p>
+
+<h2>How it works</h2>
+<p>A Claude Code mod can read what you selected, but the app gives it only the <em>text</em>, not the file name or line numbers. So the mod finds where that text lives:</p>
+<ul>
+  <li>first in files Claude has read or edited in this session, newest first;</li>
+  <li>then across the project with <code>git grep</code>, <code>rg</code> or <code>grep</code>.</li>
+</ul>
+<p>A selection that starts or ends partway through a line still matches. The middle lines must match whole, ignoring indentation. If the same code appears in several places, the first match in the most recently used file wins.</p>
+<p>The chip look is paint only: the prompt holds plain text like <code>@demo.ts#L16-18</code>, which Claude Code already understands as "read lines 16 to 18 of demo.ts".</p>
+
+<h2>Mention vs. the built-in "Attach as context"</h2>
+<p>The desktop app has its own <strong>Attach as context</strong> action, which adds the selection as an Excerpt card. Both get the code to Claude. Pick whichever fits:</p>
+<table>
+  <tr><th></th><th>mention-selection</th><th>Attach as context</th></tr>
+  <tr><td>What's in the prompt</td><td>A short <code>@file#L45-60</code> reference</td><td>A card holding the code</td></tr>
+  <tr><td>What Claude reads</td><td>The lines from the file on disk when you send</td><td>The text you selected</td></tr>
+  <tr><td>Editable inline</td><td>Yes, it's plain text</td><td>Remove with ✕</td></tr>
+  <tr><td>Install</td><td>One command</td><td>Built in</td></tr>
+</table>
+
+<h2>Known limits</h2>
+<ul>
+  <li><strong>No real Cmd+L key.</strong> Mods can't add keyboard shortcuts to the desktop app, so the right-click menu is the trigger.</li>
+  <li><strong><code>/mention</code> is unreliable.</strong> The mod also registers a <code>/mention</code> command, but in some app versions it sees no selection. Use the right-click item.</li>
+  <li><strong>Text search, not editor state.</strong> If you select code that is only in an unsaved buffer, the mod can't find it.</li>
+</ul>
+
+<h2>Source and license</h2>
+<p>The whole mod is one TypeScript file with tests, MIT licensed: <a href="https://github.com/dvCodeWorld/mention-selection">github.com/dvCodeWorld/mention-selection</a>. Issues and pull requests are welcome.</p>
+</article>
+<footer>mention-selection · a Claude Code mod · MIT License</footer>
+</main>
+</body>
+</html>

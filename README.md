@@ -2,6 +2,8 @@
 
 A Claude Code mod that works like a "Cmd+L" for the Claude desktop app. Select code in the file pane, and it puts a mention such as `@src/billing.ts#L45-60` into the prompt box at your cursor. When you send, Claude reads exactly those lines.
 
+Read the write-up: [Cmd+L for Claude Desktop](https://dvcodeworld.github.io/mention-selection/)
+
 ## Install
 
 In a Claude Code session, type:

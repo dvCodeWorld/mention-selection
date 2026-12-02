@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dvcodeworld.github.io/mention-selection/sitemap.xml
