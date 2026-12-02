@@ -1,0 +1,11 @@
+{
+  "name": "mention-selection",
+  "owner": { "name": "dvCodeWorld" },
+  "plugins": [
+    {
+      "name": "mention-selection",
+      "source": "./",
+      "description": "Turn the code you select in Claude's desktop app into an @file#L45-60 mention in the prompt box"
+    }
+  ]
+}

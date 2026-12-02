@@ -1,0 +1,9 @@
+{
+  "name": "mention-selection",
+  "version": "0.1.0",
+  "description": "Turn the code you select in Claude's desktop app into an @file#L45-60 mention in the prompt box",
+  "author": { "name": "dvCodeWorld" },
+  "license": "MIT",
+  "repository": "https://github.com/dvCodeWorld/mention-selection",
+  "types": "./types/index.d.ts"
+}
